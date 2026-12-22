@@ -1,4 +1,4 @@
-import { cleanName } from "/config.js";
+import { WHATSAPP, cleanName } from "/config.js";
 const $ = id => document.getElementById(id);
 
 const nome = $("nome"), nm = $("nm");
@@ -22,4 +22,10 @@ $("play").addEventListener("click", () => {
 if (!calm) {
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 });
   document.querySelectorAll("[data-loop]").forEach(x => io.observe(x));
+}
+
+if (WHATSAPP) {
+  $("zap").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Quero saber mais sobre o vídeo do Papai Noel.")}`;
+  // Só aparece depois do vídeo, para não cobrir o botão de ouvir.
+  new IntersectionObserver(([e]) => { $("zap").hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe($("filme"));
 }

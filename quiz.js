@@ -101,7 +101,11 @@ function lines() {
   return L;
 }
 const flat = l => l.slice(1).map(x => x.m ?? x).join("");
-const order = () => ["Olá, Kivora! Quero um vídeo do Papai Noel.", "", `Para: ${who()}${group() ? ` (${a.qtd} crianças)` : ""}`, `De: ${a.de[0]}`, `WhatsApp para entrega: ${a.whats}`, `Valor: ${brl(total())}`, "", "Mensagem:", ...lines().map(flat)].join("\n");
+// Chega pronto para copiar: dados em cima, fala em texto corrido embaixo.
+const order = () => {
+  const idade = group() ? `${a.qtd} crianças` : a.idade === 0 ? "menos de 1 ano" : a.idade === 1 ? "1 ano" : `${a.idade} anos`;
+  return ["*NOVO PEDIDO KIVORA*", `Para: ${who()} (${idade})`, `De: ${a.de[0]}`, `Valor: ${brl(total()).replace(/\s/g, " ")}`, `Entregar em: ${a.whats}`, "", "*FALA DO PAPAI NOEL*", lines().map(flat).join(" ")].join("\n");
+};
 function letter() {
   document.getElementById("letter").replaceChildren(...lines().map(l => el("p", { className: l[0] ? "ok" : "" }, ...l.slice(1).map(x => x.m ? el(l[0] ? "mark" : "span", {}, x.m) : x))));
 }

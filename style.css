@@ -82,6 +82,8 @@ details[open] summary::after{content:"–"}details p{padding:0 40px 26px 0;color
 footer{border-top:1px solid var(--line);padding:44px 0;font-size:15px;color:var(--g)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}footer img{width:104px;margin-right:auto}
 
+.zap{position:fixed;right:20px;bottom:20px;z-index:15;border:2px solid #000}.zap[hidden]{display:none}
+
 /* quiz */
 .quiz{min-height:100svh;display:grid;grid-template-rows:auto 1fr}
 .qh{display:flex;align-items:center;gap:20px;height:76px}.qh img{width:112px}
