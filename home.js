@@ -1,4 +1,4 @@
-import { price, brl, cleanName } from "/config.js";
+import { cleanName } from "/config.js";
 const $ = id => document.getElementById(id);
 
 const nome = $("nome"), nm = $("nm");
@@ -23,11 +23,3 @@ if (!calm) {
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 });
   document.querySelectorAll("[data-loop]").forEach(x => io.observe(x));
 }
-
-let n = 1;
-const draw = () => {
-  $("qt").textContent = n; $("val").textContent = brl(price(n));
-  $("menos").disabled = n === 1; $("mais").disabled = n === 30;
-  $("ir").href = n > 1 ? `/quiz?qtd=${n}` : "/quiz";
-};
-$("menos").onclick = () => { n--; draw(); }; $("mais").onclick = () => { n++; draw(); }; draw();
